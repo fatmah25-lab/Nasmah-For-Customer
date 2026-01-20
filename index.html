@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Nasmah | Smart Hospitality Gateway</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",Tahoma;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
+}
+
+/* ===== Header ===== */
+header{
+  background:#0b3c49;
+  padding:24px 20px 34px;
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+  position:relative;
+}
+
+.header-right{
+  position:absolute;
+  top:18px;
+  right:20px;
+  text-align:right;
+  font-size:14px;
+}
+
+.header-left{
+  position:absolute;
+  top:18px;
+  left:20px;
+  text-align:left;
+  font-size:14px;
+}
+
+.lang-btn{
+  margin-top:6px;
+  padding:6px 14px;
+  border:none;
+  border-radius:8px;
+  background:#1abc9c;
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* ===== AI Message ===== */
+#ai-message{
+  max-width:650px;
+  margin:18px auto 10px;
+  background:linear-gradient(90deg,#1abc9c,#16a085);
+  padding:16px 22px;
+  border-radius:14px;
+  font-size:18px;
+  font-weight:600;
+  text-align:center;
+  opacity:0;
+  transition:.5s;
+}
+#ai-message.show{opacity:1}
+
+/* ===== Sensors ===== */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  background:#ffffff12;
+  border-radius:15px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.value{
+  font-size:28px;
+  font-weight:bold;
+}
+
+.safe{color:#2ecc71;}
+.warn{color:#f39c12;}
+.danger{color:#e74c3c;}
+
+/* ===== Musk ===== */
+#musk-container{
+  grid-column:1/-1;
+  text-align:center;
+  margin-top:10px;
+}
+#musk{
+  font-size:80px;
+}
+#musk.alert{
+  color:#ff3b3b;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.2);}
+}
+
+/* ===== NAQI ===== */
+.env-box{
+  margin:20px;
+  background:#fff;
+  border-radius:15px;
+  overflow:hidden;
+}
+.env-box h3{
+  background:#0b3c49;
+  color:#fff;
+  padding:10px;
+  text-align:center;
+}
+iframe{
+  width:100%;
+  height:380px;
+  border:none;
+}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;
+  margin:20px;
+  opacity:.8;
+  direction:ltr;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <span id="title"></span>
+
+  <div class="header-right">
+    <div id="challenge"></div>
+    <div>🤖</div>
+    <div id="team"></div>
+  </div>
+
+  <div class="header-left">
+    <div>🏷️ <span id="sloganTitle"></span></div>
+    <div id="slogan"></div>
+    <button class="lang-btn" onclick="toggleLang()">AR / EN</button>
+  </div>
+</header>
+
+<div id="ai-message"></div>
+
+<div class="container">
+  <div class="card"><h3 id="l1"></h3><div id="t" class="value">--</div></div>
+  <div class="card"><h3 id="l2"></h3><div id="h" class="value">--%</div></div>
+  <div class="card"><h3 id="l3"></h3><div id="a" class="value">--</div></div>
+  <div class="card"><h3 id="l4"></h3><div id="g" class="value">--</div></div>
+  <div class="card"><h3 id="l5"></h3><div id="s" class="value">--</div></div>
+
+  <div id="musk-container">
+    <div id="musk">🌸</div>
+    ⭐
+    <a id="rate-link" href="#" target="_blank" style="color:#ffd700;text-decoration:none">
+      <span id="rate"></span>
+    </a>
+
+    <!-- Arabic Dashboard -->
+    <div id="dashboard-box" style="margin-top:8px; display:none;">
+      📊
+      <a href="https://lookerstudio.google.com/reporting/90d49428-dddd-447e-a77b-083de179f32f"
+         target="_blank"
+         style="color:#00e5ff;text-decoration:none;font-weight:bold;">
+        لوحة نتائج الزوار
+      </a>
+    </div>
+
+    <!-- English Dashboard -->
+    <div id="dashboard-box-en" style="margin-top:8px; display:none;">
+      📊
+      <a href="https://lookerstudio.google.com/reporting/148b0733-230a-4978-a659-731a2189ed60"
+         target="_blank"
+         style="color:#00e5ff;text-decoration:none;font-weight:bold;">
+        Visitor Insights Dashboard
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="env-box">
+  <h3 style="direction:ltr;">🏛️ Environmental Authority – NAQI</h3>
+  <iframe src="https://www.naqi.ea.gov.om/"></iframe>
+</div>
+
+<footer>© 2025 – 2026 NASMAH</footer>
+
+<script>
+const TOKEN="07_EzIYQNyivb6qZPDg2YtumTX9T7MkY";
+let lang="ar";
+
+/* ===== Rating Links ===== */
+const RATE_LINKS={
+  ar:"https://forms.gle/XnzJUwDGDePeDxjb6",
+  en:"https://forms.gle/Fx7zHQzn7PtatS4P9"
+};
+
+/* ===== Limits ===== */
+const LIMITS={
+  temp:[30,35],
+  hum:[70,75],
+  air:[35,50],
+  h2s:[20,30],
+  sound:[590,650]
+};
+
+/* ===== Elements ===== */
+const title=document.getElementById("title");
+const challenge=document.getElementById("challenge");
+const team=document.getElementById("team");
+const sloganTitle=document.getElementById("sloganTitle");
+const slogan=document.getElementById("slogan");
+const rate=document.getElementById("rate");
+const rateLink=document.getElementById("rate-link");
+
+const l1=document.getElementById("l1");
+const l2=document.getElementById("l2");
+const l3=document.getElementById("l3");
+const l4=document.getElementById("l4");
+const l5=document.getElementById("l5");
+
+const t=document.getElementById("t");
+const h=document.getElementById("h");
+const a=document.getElementById("a");
+const g=document.getElementById("g");
+const s=document.getElementById("s");
+const musk=document.getElementById("musk");
+const aiBox=document.getElementById("ai-message");
+
+/* ===== Texts ===== */
+const TEXT={
+ar:{
+title:"🌿 نظام نسمة – بوابة الضيافة الذكية",
+challenge:"تحدي علوم المستقبل – الموسم الخامس",
+team:"فريق آفاق السياحة",
+sloganTitle:"شعارنا",
+slogan:"ليعيش الزائر تجربة ضيافة ذكية",
+rate:"قيّم تجربتك مع نسمة",
+labels:["🌡️ درجة الحرارة","💧 الرطوبة","🌫️ جودة الهواء","☠️ غاز كبريتيد الهيدروجين","🔊 مستوى الصوت"],
+ai:[
+"🌴 الأجواء اليوم مثالية في صلالة",
+"🏞️ وادي دربات خيار رائع لعشاق الطبيعة",
+"🌊 شاطئ المغسيل تجربة بحرية منعشة",
+"🌄 جبل سمحان لمحبي المناظر البانورامية"
+]
+},
+en:{
+title:"🌿 Nasmah – Smart Hospitality Gateway",
+challenge:"Future Sciences Challenge – Season Five",
+team:"Tourism Horizons Team",
+sloganTitle:"Our Slogan",
+slogan:"A Smart Hospitality Experience for Every Visitor",
+rate:"Rate your experience with Nasmah",
+labels:["🌡️ Temperature","💧 Humidity","🌫️ Air Quality","☠️ Hydrogen Sulfide Gas","🔊 Sound Level"],
+ai:[
+"🌴 Weather is perfect today in Salalah",
+"🏞️ Wadi Darbat is ideal for nature lovers",
+"🌊 Al Mughsail Beach offers a refreshing experience",
+"🌄 Jebel Samhan is perfect for panoramic views"
+]
+}
+};
+
+/* ===== Language Toggle ===== */
+function toggleLang(){
+  lang=(lang==="ar")?"en":"ar";
+  document.body.dir=(lang==="ar")?"rtl":"ltr";
+
+  title.innerText=TEXT[lang].title;
+  challenge.innerText=TEXT[lang].challenge;
+  team.innerText=TEXT[lang].team;
+  sloganTitle.innerText=TEXT[lang].sloganTitle;
+  slogan.innerText=TEXT[lang].slogan;
+  rate.innerText=TEXT[lang].rate;
+  rateLink.href=RATE_LINKS[lang];
+
+  l1.innerText=TEXT[lang].labels[0];
+  l2.innerText=TEXT[lang].labels[1];
+  l3.innerText=TEXT[lang].labels[2];
+  l4.innerText=TEXT[lang].labels[3];
+  l5.innerText=TEXT[lang].labels[4];
+
+  document.getElementById("dashboard-box").style.display =
+    (lang==="ar") ? "block" : "none";
+
+  document.getElementById("dashboard-box-en").style.display =
+    (lang==="en") ? "block" : "none";
+
+  updateAI();
+}
+
+/* ===== Colors ===== */
+function applyColor(el,value,limit){
+  el.classList.remove("safe","warn","danger");
+  if(value<limit[0]) el.classList.add("safe");
+  else if(value<limit[1]) el.classList.add("warn");
+  else el.classList.add("danger");
+}
+
+/* ===== Sensors ===== */
+function updateSensors(){
+  fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V1`)
+    .then(r=>r.text()).then(v=>{t.innerText=v+"°C";applyColor(t,+v,LIMITS.temp);});
+
+  fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V2`)
+    .then(r=>r.text()).then(v=>{h.innerText=v+"%";applyColor(h,+v,LIMITS.hum);});
+
+  fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V3`)
+    .then(r=>r.text()).then(v=>{a.innerText=v;applyColor(a,+v,LIMITS.air);});
+
+  fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V5`)
+    .then(r=>r.text()).then(v=>{g.innerText=v;applyColor(g,+v,LIMITS.h2s);});
+
+  fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&V4`)
+    .then(r=>r.text()).then(v=>{
+      s.innerText=v;applyColor(s,+v,LIMITS.sound);
+      (+v>LIMITS.sound[0])?musk.classList.add("alert"):musk.classList.remove("alert");
+    });
+}
+
+/* ===== AI ===== */
+function updateAI(){
+  const msgs=TEXT[lang].ai;
+  aiBox.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+  aiBox.classList.add("show");
+  setTimeout(()=>aiBox.classList.remove("show"),20000);
+}
+
+/* ===== Init ===== */
+toggleLang();toggleLang();
+updateSensors();updateAI();
+setInterval(updateSensors,2000);
+setInterval(updateAI,120000);
+</script>
+
+</body>
+</html>
